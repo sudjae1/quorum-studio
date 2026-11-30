@@ -70,6 +70,7 @@ use Libraries.Interface.Controls.Scenes.Items.EditorItem
 use Libraries.Interface.Controls.Scenes.SceneConstants
 use Libraries.Interface.Controls.Scenes.SceneEditorInputTable
 use Libraries.Interface.Controls.Scenes.SceneTree
+use Libraries.Interface.Controls.Scenes.SceneEditor
 use Libraries.Interface.Controls.Scenes.ScenePalette
 use Libraries.Interface.Behaviors.Controls.ScrollableControlMouseScrollBehavior
 use Libraries.Interface.Behaviors.Controls.ScrollBarDragBehavior
@@ -308,6 +309,21 @@ class QuorumStudio is Game, FocusListener, ScanListener, ResizeListener
         return projectTree
     end
 
+    /*
+        Connects the Scene and Palette panels to the scene tab that is showing. A scene tab
+        reopened at startup is shown by Load, which connects it, but SetupInterface builds those
+        panels afterward and empties them, so the reopened scene had no scene tree or palette
+        until another tab was chosen.
+    */
+    private action ConnectSceneEditorPanels
+        Item2D current = codeTabs:GetCurrentItem()
+        if current is SceneEditor
+            SceneEditor editor = cast(SceneEditor, current)
+            sceneTree:SetSceneEditor(editor)
+            scenePalette:SetSceneEditor(editor)
+        end
+    end
+
     action GetSceneTree returns SceneTree
         return sceneTree
     end
@@ -415,6 +431,7 @@ class QuorumStudio is Game, FocusListener, ScanListener, ResizeListener
 
         Load()
         SetupInterface()
+        ConnectSceneEditorPanels()
         integer width = options:GetWidth()
         integer height = options:GetHeight()
         number size = options:GetInterfaceScale()
