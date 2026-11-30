@@ -115,6 +115,7 @@ class Toolbar is ToolBar
         AddButtonToToolbar(61537, const:TOOLBAR_DEBUGGER_BUTTONS_COLOR, behaviors:GetThreadedStepOverBehavior(), "Step Over", keymap:GetStepOverKey():GetDisplayName())
         AddButtonToToolbar(61769, const:TOOLBAR_DEBUGGER_BUTTONS_COLOR, behaviors:GetThreadedStepIntoBehavior(), "Step Into", keymap:GetStepIntoKey():GetDisplayName())
         AddButtonToToolbar(61768, const:TOOLBAR_DEBUGGER_BUTTONS_COLOR, behaviors:GetThreadedStepOutBehavior(), "Step Out", keymap:GetStepOutKey():GetDisplayName())
+        AddButtonToToolbar(61488, const:TOOLBAR_FOLDER_BUTTONS_COLOR, behaviors:GetToggleGamePreviewBehavior(), "Game Camera Preview", keymap:GetToggleGamePreviewKey():GetDisplayName())
         SetupButtonFocus()
     end
 
