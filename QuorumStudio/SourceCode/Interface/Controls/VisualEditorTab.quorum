@@ -76,9 +76,11 @@ class VisualEditorTab is Tab
 
     action OnToggleOn
         parent:Tab:OnToggleOn()
-        editor:ShowLayers()
 
         QuorumStudio studio = cast(QuorumStudio, manager:GetGame())
+        editor:SetIsShowingCameraCoordinates(studio:GetOptions():IsShowingSceneEditorCoordinates())
+        editor:ShowLayers()
+
         SceneTree tree = studio:GetSceneTree()
         tree:SetSceneEditor(editor)
         ScenePalette palette = studio:GetScenePalette()

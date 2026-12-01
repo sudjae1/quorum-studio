@@ -50,6 +50,7 @@ class QuorumStudioPropertiesDialog is Dialog, MouseWheelListener
     Checkbox overrideLibraryCheckbox = undefined
     TextField libraryField = undefined
     Checkbox framesPerSecondCheckbox = undefined
+    Checkbox sceneEditorCoordinatesCheckbox = undefined
     Checkbox blockModeCheckbox = undefined
     TextField blockHeightField = undefined
     TextField blockWidthField = undefined
@@ -104,6 +105,12 @@ end
             options:SetIsShowingFramesPerSecondCounter(true)
         else
             options:SetIsShowingFramesPerSecondCounter(false)
+        end
+
+        if sceneEditorCoordinatesCheckbox:GetToggleState()
+            options:SetIsShowingSceneEditorCoordinates(true)
+        else
+            options:SetIsShowingSceneEditorCoordinates(false)
         end
 
         if blockModeCheckbox:GetToggleState()
@@ -171,6 +178,12 @@ end
             framesPerSecondCheckbox:SetToggleState(false)
         end
 
+        if options:IsShowingSceneEditorCoordinates()
+            sceneEditorCoordinatesCheckbox:SetToggleState(true)
+        else
+            sceneEditorCoordinatesCheckbox:SetToggleState(false)
+        end
+
         if options:IsBlockMode()
             blockModeCheckbox:SetToggleState(true)
         else
@@ -212,6 +225,7 @@ end
         Grouping blocksGrouping = page:AddGrouping("Checks")
         blockModeCheckbox = blocksGrouping:AddCheckbox("Blocks")
         framesPerSecondCheckbox = blocksGrouping:AddCheckbox("Display Framerate")
+        sceneEditorCoordinatesCheckbox = blocksGrouping:AddCheckbox("Display Scene Editor Coordinates")
         overrideLibraryCheckbox = blocksGrouping:AddCheckbox("Override Library")
         StackLayout checksLayout
         LayoutProperties props

@@ -49,6 +49,7 @@ class Options is ProjectListener
     constant text BREAKPOINT = "Breakpoint"
     constant text FRAME_RATE = "Frame Rate"
     constant text FRAMES_PER_SECOND_COUNTER = "Frames Per Second Counter"
+    constant text SCENE_EDITOR_COORDINATES = "Scene Editor Coordinates"
     constant text SCALE = "Scale"
     constant text WINDOW_WIDTH = "Width"
     constant text WINDOW_HEIGHT = "Height"
@@ -88,6 +89,7 @@ class Options is ProjectListener
     BuildManager manager = undefined
     number frameRate = 30
     boolean fpsCounter = false
+    boolean sceneEditorCoordinates = true
     number scale = 1
     integer width = 1200
     integer height = 800
@@ -361,6 +363,14 @@ and logLocation:IsFile()
         fpsCounter = frames
     end
 
+    action IsShowingSceneEditorCoordinates returns boolean
+        return sceneEditorCoordinates
+    end
+
+    action SetIsShowingSceneEditorCoordinates(boolean showing)
+        sceneEditorCoordinates = showing
+    end
+
     action GetFrameRateLimit returns number
         return frameRate
     end
@@ -625,6 +635,7 @@ action GetBlocksScopeWidthScaling returns number
         notation:Add(PROJECTS_LOCATION, projectsLocation:GetAbsolutePath())
         notation:Add(FRAME_RATE, frameRate)
         notation:Add(FRAMES_PER_SECOND_COUNTER, fpsCounter)
+        notation:Add(SCENE_EDITOR_COORDINATES, sceneEditorCoordinates)
         notation:Add(SCALE, scale)
         notation:Add(WINDOW_WIDTH, width)
         notation:Add(INTERFACE_OPTIONS, interfaceOptionsMode)
@@ -745,6 +756,11 @@ action GetBlocksScopeWidthScaling returns number
             if object:IsBoolean()
                 boolean value = object:GetBoolean()
                 me:fpsCounter = value
+            end
+        elseif key = SCENE_EDITOR_COORDINATES
+            if object:IsBoolean()
+                boolean value = object:GetBoolean()
+                me:sceneEditorCoordinates = value
             end
         elseif key = FRAME_RATE
             if object:IsNumber()
