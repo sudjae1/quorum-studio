@@ -38,6 +38,7 @@ use Libraries.Interface.Layouts.FormRowLayout
 use Libraries.Interface.Layouts.StackLayout
 use Libraries.Interface.Layouts.LayoutProperties
 use Libraries.Interface.Forms.Page
+use Libraries.Interface.Controls.Scenes.SceneEditor
 
 
 class QuorumStudioPropertiesDialog is Dialog, MouseWheelListener
@@ -111,6 +112,14 @@ end
             options:SetIsShowingSceneEditorCoordinates(true)
         else
             options:SetIsShowingSceneEditorCoordinates(false)
+        end
+
+        GameStateManager manager
+        QuorumStudio studio = cast(QuorumStudio, manager:GetGame())
+        SceneEditor activeEditor = studio:GetSceneTree():GetSceneEditor()
+        
+        if activeEditor not= undefined
+            activeEditor:SetIsShowingCameraCoordinates(options:IsShowingSceneEditorCoordinates())
         end
 
         if blockModeCheckbox:GetToggleState()
